@@ -28,6 +28,16 @@ Open DevTools and focus the Element Inspector tool.
 - Linux: <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>C</kbd>
 - Windows: <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>C</kbd>
 
+### Content Tracing
+
+Optionally toggle Electron content tracing.
+
+- macOS: <kbd>Cmd</kbd> <kbd>Shift</kbd> <kbd>T</kbd>
+- Linux: <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>T</kbd>
+- Windows: <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>T</kbd>
+
+The first time you trigger it, `electron-debug` creates `electron-debug-content-tracing.json` in your app's `userData` directory and seeds it with default tracing options. Press the shortcut again to stop recording.
+
 ## Install
 
 ```sh
@@ -49,6 +59,14 @@ let mainWindow;
 	await app.whenReady();
 	mainWindow = new BrowserWindow();
 })();
+```
+
+To enable content tracing:
+
+```js
+debug({
+	contentTracing: true,
+});
 ```
 
 ## API
@@ -81,6 +99,15 @@ Default: `'previous'`\
 Values: `'undocked'` `'right'` `'bottom'` `'previous'` `'detach'`
 
 The dock state to open DevTools in.
+
+##### contentTracing
+
+Type: `boolean | ContentTracingOptions`\
+Default: `false`
+
+Enable a keyboard shortcut that starts and stops Electron `contentTracing`.
+
+When enabled, `electron-debug` reads tracing options from `electron-debug-content-tracing.json` inside `app.getPath('userData')`. If the file does not exist yet, it is created automatically with default options.
 
 ##### windowSelector
 

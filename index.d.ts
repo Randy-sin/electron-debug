@@ -1,4 +1,37 @@
-import {type BrowserWindow} from 'electron';
+import {type BrowserWindow, type TraceCategoriesAndOptions, type TraceConfig} from 'electron';
+
+export type ContentTracingOptions = {
+	/**
+	Keyboard shortcut used to start or stop content tracing.
+
+	@default 'CommandOrControl+Shift+T'
+	*/
+	readonly shortcut?: string;
+
+	/**
+	Path to the JSON file used to seed tracing options when the shortcut is triggered for the first time.
+
+	@default `${app.getPath('userData')}/electron-debug-content-tracing.json`
+	*/
+	readonly configFilePath?: string;
+
+	/**
+	Path passed to `contentTracing.stopRecording()`.
+	*/
+	readonly outputFilePath?: string;
+
+	/**
+	Open the recorded trace file after stopping the trace.
+
+	@default false
+	*/
+	readonly openTraceFile?: boolean;
+
+	/**
+	Default tracing configuration written to `configFilePath` when it does not exist yet.
+	*/
+	readonly defaultOptions?: TraceConfig | TraceCategoriesAndOptions;
+};
 
 export type Options = {
 	/**
@@ -25,6 +58,15 @@ export type Options = {
 	| 'bottom'
 	| 'previous'
 	| 'detach';
+
+	/**
+	Enable a keyboard shortcut that toggles Electron `contentTracing`.
+
+	This is opt-in because tracing can be noisy and expensive.
+
+	@default false
+	*/
+	readonly contentTracing?: boolean | ContentTracingOptions;
 
 	/**
 	Specify customized options for each window.
